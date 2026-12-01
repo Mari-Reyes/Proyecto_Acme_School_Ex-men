@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plataforma de Exámenes — Acme School</title>
+  <link rel="stylesheet" href="./assets/styles/main.css" />
+  <link rel="stylesheet" href="./assets/styles/themes.css" />
+  <link rel="stylesheet" href="./assets/styles/responsive.css" />
+  <link rel="prefetch" href="registro-estudiante.html" />
+  <link rel="prefetch" href="visualizacion-examen.html" />
+  <link rel="prefetch" href="resultado-estudiante.html" />
+  <link rel="prefetch" href="seccion-ingreso.html"/>
+  <link rel="prefetch" href="portal-academico.html" />
+  <link rel="prefetch" href="perfil-usuario.html" />
+  <link rel="prefetch" href="gestion-usuarios.html" />
+  <link rel="prefetch" href="gestion-examenes.html" />
+</head>
+<body class="page-student-view" data-page="student-exams">
+  <!-- Barra de navegación superior (siempre #1d2e4a; botón activo #ffffff, inactivos #d2cfca) -->
+  <header class="navbar" id="navbar">
+    <a
+      href="index.html"
+      class="nav-home"
+      data-nav="home"
+      aria-label="Página principal"
+    >
+      <!-- Agregar ícono de casa manualmente aquí -->
+      <span class="manual-icon" data-slot="home-icon">
+        <img src="./assets/images/icons/home.svg" alt="" aria-hidden="true" />
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Navegación principal">
+
+      <button
+        type="button"
+        class="nav-item"
+        data-nav="login"
+        id="btn-open-login"
+        href="seccion-ingreso.html"
+      >
+        INGRESAR
+      </button>
+    </nav>
+  </header>
+
+  <main class="student-main" id="student-main">
+    <!-- Encabezado superior con imagen de fondo manual -->
+    <section class="student-hero" aria-labelledby="student-hero-title">
+      <!-- Agregar imagen de fondo manualmente aquí -->
+      <div class="manual-image" data-slot="hero-bg">
+        <img src="./assets/images/hero/hero-index.png" alt="" aria-hidden="true" />
+      </div>
+
+      <div class="student-hero__box">
+        <h1 class="student-hero__title" id="student-hero-title"> Plataforma de Exámenes — Acme School</h1>
+        <p class="student-hero__subtitle">
+          Evalúa tus conocimientos en línea con Acme School o gestiona tus exámenes desde un solo lugar. 
+        </p>
+      </div>
+    </section>
+
+    <!-- Buscador por ID: al escribir el primer carácter, el título de la sección cambia a "Resultados de busqueda:" -->
+    <section class="search-bar-section" aria-label="Buscar examen por ID">
+      <div class="search-bar">
+        <input
+          type="search"
+          id="input-search-exam-id"
+          class="search-bar__input"
+          placeholder="Buscar exámen por ID..."
+          autocomplete="off"
+        />
+        <button
+          type="button"
+          id="btn-search-exam-id"
+          class="search-bar__btn"
+          aria-label="Buscar examen"
+        >
+          <!-- Agregar ícono de lupa manualmente aquí -->
+          <span class="manual-icon" data-slot="search-icon">
+            <img src="./assets/images/icons/search.svg" alt="" aria-hidden="true" />
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Contenedor de exámenes disponibles / resultados de búsqueda / estado vacío -->
+    <section class="exams-board" id="exams-board" aria-labelledby="exams-board-title">
+      <h2 class="exams-board__title" id="exams-board-title">Lista de exámenes disponibles</h2>
+
+      <!-- Contenedor dinámico de tarjetas (cantidad según exámenes registrados o coincidencia de búsqueda) -->
+      <div class="exams-list" id="student-exams-list" data-student-exams-list>
+        <article class="exam-card" data-exam-id="">
+          <div class="exam-card__body">
+            <span class="exam-card__code" data-field="code">Código exámen</span>
+            <h3 class="exam-card__name" data-field="name">Nombre del exámen</h3>
+            <p class="exam-card__description" data-field="description">
+              Breve explicación del contenido, tema o instrucciones generales de la prueba
+            </p>
+            <button
+              type="button"
+              class="btn-start-exam"
+              data-action="start-exam"
+              href="vista-estudiante.html"
+            >
+              Comenzar
+            </button>
+          </div>
+
+          <aside class="exam-card__aside">
+            <div class="exam-duration">
+              <div class="exam-duration__text">
+                <span class="exam-duration__label">Duración del exámen</span>
+                <strong class="exam-duration__value" data-field="duration">30 MIN</strong>
+              </div>
+              <!-- Agregar ícono de reloj manualmente aquí -->
+              <span class="manual-icon" data-slot="clock-icon">
+                <img src="./assets/images/icons/time.svg" alt="" aria-hidden="true" />
+              </span>
+            </div>
+
+            <div class="exam-approval" data-field="approval">
+              Porcentaje aprobación: 70%
+            </div>
+
+            <!-- Cambia a color verde (.is-done) y texto "Marcado como hecho" cuando aplica -->
+            <button
+              type="button"
+              class="btn-mark-done"
+              data-action="mark-done"
+              aria-pressed="false"
+            >
+              <!-- Agregar ícono de check/casilla manualmente aquí -->
+              <span class="manual-icon" data-slot="check-icon">
+                <img src="./assets/images/icons/ready.svg" alt="" aria-hidden="true" />
+              </span>
+              <span class="btn-mark-done__label">Marcar como hecho</span>
+            </button>
+          </aside>
+        </article>
+      </div>
+
+      <!-- Estado cuando no hay exámenes disponibles o el ID buscado no existe -->
+      <div class="exams-empty is-hidden" id="exams-empty">
+        <p class="exams-empty__message" id="exams-empty-message">
+          Por el momento no hay exámenes disponibles para resolver. Consulta más adelante o comunícate con tu docente o administrador.
+        </p>
+        <!-- Agregar imagen o ícono de estado vacío manualmente aquí -->
+        <div class="manual-media" data-slot="empty-state-media">
+          <img src="./assets/images/icons/nofound.svg" alt="" aria-hidden="true" />
+        </div>
+      </div>
+    </section>
+    <div class="auth-modal-backdrop is-hidden" id="modal-login">
+      <div class="auth-modal-card" id="login-modal-card">
+      <!-- Botón cerrar (X) -->
+      <button
+        type="button"
+        class="auth-modal-close"
+        id="btn-close-login-modal"
+        data-close-auth="modal-login"
+        aria-label="Cerrar ventana de acceso"
+      >
+        <span class="manual-icon" data-slot="close-icon">
+          <img src="./assets/images/icons/close.svg" alt="" aria-hidden="true" />
+        </span>
+      </button>
+
+      <!-- Encabezado de la ventana emergente -->
+      <header class="auth-modal-header">
+        <h2 class="auth-modal-title" id="login-modal-title">Acceso privado — Acme School.</h2>
+        <p class="auth-modal-subtitle">
+          Solo personal autorizado (Administrativos y Docentes) para gestionar usuarios y exámenes.
+        </p>
+      </header>
+
+      <!-- Formulario de ingreso (estados: default | invalid-email | invalid-password | invalid-both | authorized) -->
+      <form class="auth-form" id="login-form" novalidate>
+        <!-- Campo 1: Correo electrónico registrado -->
+        <div class="auth-field" id="login-email-group" data-field-status="valid">
+          <label for="login-email" class="auth-field__label">
+            CORREO ELECTRONICO REGISTRADO
+          </label>
+          <input
+            type="email"
+            id="login-email"
+            name="email"
+            class="auth-field__input"
+            placeholder="INGRESA TU CORREO ELECTRONICO"
+            data-default-placeholder="INGRESA TU CORREO ELECTRONICO"
+            data-error-placeholder="CORREO INVÁLIDO | VUELVE A INTENTARLO"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <!-- Campo 2: Contraseña -->
+        <div class="auth-field" id="login-password-group" data-field-status="valid">
+          <label for="login-password" class="auth-field__label">
+            CONTRASEÑA
+          </label>
+
+          <div class="password-control">
+            <input
+              type="password"
+              id="login-password"
+              name="password"
+              class="auth-field__input auth-field__input--password"
+              placeholder="INGRESA TU CONSTRASEÑA"
+              data-default-placeholder="INGRESA TU CONSTRASEÑA"
+              data-error-placeholder="CONTRASEÑA INVÁLIDA | VUELVE A INTENTARLO"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+        </div>
+
+        <!-- Contenedor mostrado cuando las credenciales son correctas -->
+        <div
+          class="auth-authorized-banner is-hidden"
+          id="auth-authorized-banner"
+          role="status"
+          aria-live="polite"
+        >
+          <p class="auth-authorized-banner__badge">INGRESO AUTORIZADO</p>
+          <p class="auth-authorized-banner__welcome" id="auth-welcome-message">
+            Bienvenido, <span data-logged-user-name>usuario</span>.
+          </p>
+        </div>
+
+
+        <!-- Contenedor mostrado cuando las credenciales son correctas -->
+        <div
+          class="auth-authorized-banner is-hidden"
+          id="auth-authorized-banner"
+          role="status"
+          aria-live="polite"
+        >
+          <p class="auth-authorized-banner__badge">INGRESO AUTORIZADO</p>
+          <p class="auth-authorized-banner__welcome" id="auth-welcome-message">
+            Bienvenido, <span data-logged-user-name>usuario</span>.
+          </p>
+        </div>
+
+        <!-- Botón principal de verificación / acceso al portal académico -->
+        <div class="auth-form__actions">
+          <button
+            type="submit"
+            id="btn-submit-login"
+            class="btn-auth-submit"
+            data-submit-mode="verify"
+          >
+            Ingresar
+          </button>
+        </div>
+      </form>
+    </div>
+    </div>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="footer">
+    <p>© 2026 ACME SCHOOL · EVALUACIONES PÚBLICAS Y GESTIÓN ACADÉMICA.</p>
+  </footer>
+
+  <script type="module" src="./src/app.js"></script>
+    <script type="module" src="./src/storage/storageService.js"></script>
+    <script type="module" src="./src/data/seed.js"></script>
+    <script type="module" src="./src/auth/authService.js"></script>
+    <script type="module" src="./src/componets/toast-alert.js"></script>
+
+</body>
+</html>
